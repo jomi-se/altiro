@@ -26,8 +26,12 @@ Probe readiness while recording after an explicit microphone tap; a settings
 Test button also probes without uploading audio. No idle polling or startup
 probe is added. Freeze endpoint, language, hints, model and processor for the
 recording. Ready requires the expected CUDA/model identity and a free server.
-The readiness check has a 1.5-second overall deadline; the transcription request
-has a 45-second deadline and never automatically replays its POST.
+As of 0.7.1, the readiness check allows four seconds each for connection and
+reading, within a single five-second deadline. This replaces the 1.5-second
+deadline to allow for cold connections on high-latency networks. Recording
+overlaps the check, so a short recording may still wait for the remaining
+time before falling back. The transcription request keeps its 45-second
+deadline and never automatically replays its POST.
 
 On unavailable/busy/loading server, transport/protocol/configuration failure or
 request failure, run the same recording with the selected installed local model.

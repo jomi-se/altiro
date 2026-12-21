@@ -1,8 +1,13 @@
 # Current work
 
-Updated: 2026-11-01.
+Updated: 2026-12-21.
 
 ## Optional self-hosted recognition
+
+Version **0.7.1-remote-first** allows up to five seconds for the readiness
+check that starts during recording. A loopback HTTPS test covers a two-second
+delay before a ready response. Performance on a distant mobile connection
+still needs a phone check.
 
 [`server/`](../../server/README.md) now contains the optional Python GPU API,
 browser client, fixed model provenance, locked dependencies, Windows launchers

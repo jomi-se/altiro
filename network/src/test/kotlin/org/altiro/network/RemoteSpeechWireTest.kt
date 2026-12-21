@@ -34,6 +34,26 @@ import org.junit.rules.TemporaryFolder
 
 /** Real loopback TLS and HTTP framing; the scripted responses establish no GPU execution claim. */
 class RemoteSpeechWireTest {
+    @Test(timeout = 10000)
+    fun slowReadyServerStaysRemoteAfterTwoSeconds() {
+        WireServer { exchange ->
+                if (exchange.requestURI.path == "/health") {
+                    Thread.sleep(2_000)
+                    reply(exchange, 200, READY)
+                } else reply(exchange, 200, """{"text":"ready"}""")
+            }
+            .use { server ->
+                val client = client()
+                val decision =
+                    remoteSpeechDecision(
+                        cancelled = { false },
+                        readiness = { client.health(server.endpoint) },
+                        transcribe = { client.transcribe(server.endpoint, audio(), "en") },
+                    )
+                assertEquals(RemoteSpeechDecision.Transcript("ready"), decision)
+            }
+    }
+
     @Test(timeout = 15000)
     fun healthThenOneFixedLengthMultipartUploadPreservesAudioMetadataAndUnicode() {
         val requests = CopyOnWriteArrayList<Request>()

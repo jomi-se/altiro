@@ -31,7 +31,7 @@ class RemoteSpeechClient
 internal constructor(
     private val bearerToken: String?,
     private val openConnection: (URI) -> HttpURLConnection,
-    private val healthDeadlineMillis: Long = 1_500,
+    private val healthDeadlineMillis: Long = 5_000,
     private val transcriptionDeadlineMillis: Long = 45_000,
 ) {
     constructor(
@@ -49,7 +49,7 @@ internal constructor(
         cancelled: () -> Boolean = { false },
     ): Boolean =
         run(healthDeadlineMillis, cancelled) { operation ->
-            val connection = connect(endpoint.healthUri, operation, 1_200, 1_200)
+            val connection = connect(endpoint.healthUri, operation, 4_000, 4_000)
             connection.requestMethod = "GET"
             connection.connect()
             operation.check()

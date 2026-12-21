@@ -43,8 +43,8 @@ class RemoteSpeechClientTest {
         assertEquals("GET", connection.requestMethod)
         assertNull(connection.getRequestProperty("Authorization"))
         assertFalse(connection.instanceFollowRedirects)
-        assertEquals(1200, connection.connectTimeout)
-        assertEquals(1200, connection.readTimeout)
+        assertEquals(4000, connection.connectTimeout)
+        assertEquals(4000, connection.readTimeout)
         assertTrue(connection.disconnected.await(1, TimeUnit.SECONDS))
         val cases =
             listOf(

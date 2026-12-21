@@ -54,7 +54,12 @@ verification rejection are checked separately; production TLS trust is unchanged
 The JDK's bundled `keytool` generates the temporary key/certificate, which JUnit
 removes after the class. No certificate or private key is committed.
 
-The wire checks cover exact fixed-length multipart audio/metadata, Unicode text,
+The wire checks include a ready server that waits two seconds before responding
+to the health check. Version 0.7.1 should still use remote recognition in this
+case. On a device, check the recognition route, probe duration and fallback
+reason after a short recording on a high-latency network.
+
+The other checks cover exact fixed-length multipart audio/metadata, Unicode text,
 unavailable health without uploading, failed/redirected/lost POST responses
 without replay or credential forwarding, and cancellation while a TLS response
 body is pending. Server readiness and text are scripted fixture responses. These
